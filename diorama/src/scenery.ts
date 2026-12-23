@@ -106,6 +106,6 @@ function starterTrees({ leaves }: Theme): Draft[] {
 function starterAnimals(shape: IslandShape, random: Random): Draft[] {
   return Array.from({ length: 4 }, () => {
     const [x, z] = shape.pointAt(spin(random), lerp(0.2, 0.7, random()))
-    return { kind: 'animal', x, z, scale: lerp(0.9, 1.1, random()), rotation: spin(random), variant: Math.floor(random() * VARIANTS.animal) }
+    return { kind: 'animal', x, z, scale: lerp(1.2, 1.5, random()), rotation: spin(random), variant: Math.floor(random() * VARIANTS.animal) }
   })
 }

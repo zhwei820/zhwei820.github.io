@@ -188,9 +188,13 @@ function cat() {
 }
 
 const BUILDERS = [rabbit, sheep, dog, pig, turtle, chick, cat]
+/** 乌龟、小鸡本身矮小，放大一点免得埋进草里 */
+const BOOST = [1, 1, 1, 1, 1.5, 1.35, 1]
 
 export function createAnimalGeometry(variant: number) {
-  return BUILDERS[variant]()
+  const geometry = BUILDERS[variant]()
+  geometry.scale(BOOST[variant], BOOST[variant], BOOST[variant])
+  return geometry
 }
 
 /** 喂食工具的食物外观，顺序同工具面板里的选项。 */

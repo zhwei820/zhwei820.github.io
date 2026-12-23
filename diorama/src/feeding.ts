@@ -89,7 +89,7 @@ export class Feeding {
       const t = (now - pop.born) / POP_SECONDS
       pop.sprite.position.copy(pop.from).setY(pop.from.y + 0.1 + t * 0.45)
       pop.sprite.material.opacity = 1 - clamp((t - 0.55) / 0.45, 0, 1)
-      pop.sprite.scale.setScalar(0.2 * Math.min(1, t * 6))
+      pop.sprite.scale.setScalar(0.26 * Math.min(1, t * 6))
     }
     const expired = this.pops.filter((pop) => now - pop.born > POP_SECONDS)
     expired.forEach(({ sprite }) => {
@@ -128,10 +128,12 @@ function createSymbolMaterial(symbol: 'heart' | 'alarm') {
     g.stroke()
     g.fill()
   } else {
-    g.font = 'bold 52px sans-serif'
+    g.font = '900 58px sans-serif'
     g.textAlign = 'center'
     g.textBaseline = 'middle'
-    g.fillStyle = '#f6cf5e'
+    g.lineWidth = 8
+    g.strokeStyle = '#3a2440'
+    g.fillStyle = '#ff9f2e'
     g.strokeText('!', 32, 34)
     g.fillText('!', 32, 34)
   }

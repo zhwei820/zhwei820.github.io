@@ -310,9 +310,12 @@ export class Garden {
       this.onNotice('附近没有小动物，放在它们旁边试试')
       return
     }
-    nearby.forEach(({ animal, at }, i) => {
-      const angle = Math.atan2(at.z - z, at.x - x) + (i % 2 ? 0.35 : -0.35) * Math.ceil(i / 2)
-      const gap = 0.12 + 0.24 * animal.scale
+    // 以最近那只来的方向为起点，均匀围成一圈
+    const first = nearby[0].at
+    const base = Math.atan2(first.z - z, first.x - x)
+    nearby.forEach(({ animal }, i) => {
+      const angle = base + (i * Math.PI * 2) / nearby.length
+      const gap = 0.15 + 0.3 * animal.scale
       const spot = { x: x + Math.cos(angle) * gap, z: z + Math.sin(angle) * gap }
       this.diners.set(animal.id, food)
       this.items.send(animal, spot, 'walk', RUN_SPEED[animal.variant] * 0.4, now, headingOf(x - spot.x, z - spot.z))
