@@ -29,6 +29,7 @@ export function furnishIsland(shape: IslandShape, mask: GroundMask, theme: Theme
     ...scatteredRocks(shape, random),
     ...flowerPatches(shape, random, theme),
     ...starterTrees(theme),
+    ...starterAnimals(shape, random),
   ].filter(({ x, z }) => mask.groundAt(x, z) === 'grass')
   mask.showImmediately()
   return drafts.map((draft, i) => ({ ...draft, id: i + 1 }))
@@ -100,4 +101,11 @@ function starterTrees({ leaves }: Theme): Draft[] {
     kind: 'tree', x, z, scale, rotation: 0, variant: 0, tree: { kind, leaf, fullness: 0.75, seed: randomSeed() },
   })
   return [tree(0.5, -2.9, 1.25, 'pine', leaves[0]), tree(-3.9, -2, 1.2, 'broadleaf', leaves[1])]
+}
+
+function starterAnimals(shape: IslandShape, random: Random): Draft[] {
+  return Array.from({ length: 4 }, () => {
+    const [x, z] = shape.pointAt(spin(random), lerp(0.2, 0.7, random()))
+    return { kind: 'animal', x, z, scale: lerp(0.9, 1.1, random()), rotation: spin(random), variant: Math.floor(random() * VARIANTS.animal) }
+  })
 }

@@ -1,8 +1,9 @@
 import { type WeatherState } from './weather'
 import { WEATHER_NAMES } from './themes'
 import { FLOWER_COLORS, LEAF_COLORS } from './plants'
+import { ANIMAL_NAMES, FOOD_NAMES } from './animals'
 
-export type ToolId = 'grass' | 'flower' | 'bush' | 'tree' | 'rock' | 'path' | 'water' | 'erase' | 'light' | 'wind' | 'weather'
+export type ToolId = 'grass' | 'flower' | 'bush' | 'tree' | 'rock' | 'animal' | 'feed' | 'path' | 'water' | 'erase' | 'light' | 'wind' | 'weather'
 export type ActionId = 'undo' | 'daynight' | 'worlds'
 
 export interface SliderSpec { type: 'slider'; key: string; label: string; min: number; max: number }
@@ -37,6 +38,11 @@ export const TOOLS: ToolSpec[] = [
       slider('fullness', '茂密', 0, 1)] },
   { id: 'rock', name: '石头', hotkey: 'R', tint: '#7a6ca6', accent: '#d8c8f0',
     params: [slider('size', '大小', 0.18, 1.2)] },
+  { id: 'animal', name: '小动物', hotkey: 'A', tint: '#b07a52', accent: '#f4d9b0',
+    params: [{ type: 'choice', key: 'kind', label: '种类', options: [...ANIMAL_NAMES, '随机'] },
+      slider('size', '大小', 0.6, 1.8)] },
+  { id: 'feed', name: '喂食', hotkey: 'H', tint: '#c0703a', accent: '#f7c78a',
+    params: [{ type: 'choice', key: 'kind', label: '食物', options: FOOD_NAMES }] },
   { id: 'path', name: '小路', hotkey: 'P', tint: '#4d6b3d', accent: '#e8a878',
     params: [slider('width', '宽度', 0.25, 1.4)] },
   { id: 'water', name: '水', hotkey: 'W', tint: '#4a5590', accent: '#8fd6cf',
@@ -59,6 +65,8 @@ export interface Settings {
   bush: { size: number }
   tree: { size: number; kind: number; leaf: number; fullness: number }
   rock: { size: number }
+  animal: { kind: number; size: number }
+  feed: { kind: number }
   path: { width: number }
   water: { width: number }
   erase: { brush: number }
@@ -73,6 +81,8 @@ export const DEFAULT_SETTINGS: Settings = {
   bush: { size: 0.75 },
   tree: { size: 0.9, kind: 0, leaf: 0, fullness: 0.75 },
   rock: { size: 0.5 },
+  animal: { kind: ANIMAL_NAMES.length, size: 1 },
+  feed: { kind: 0 },
   path: { width: 0.45 },
   water: { width: 0.8 },
   erase: { brush: 0.6 },
@@ -91,6 +101,8 @@ export const CURSOR_RADIUS: Record<ToolId, (s: Settings) => number> = {
   bush: (s) => s.bush.size * 0.8,
   tree: (s) => s.tree.size * 1.3,
   rock: (s) => s.rock.size,
+  animal: (s) => s.animal.size * 0.3,
+  feed: () => 0.25,
   path: (s) => s.path.width,
   water: (s) => s.water.width,
   erase: (s) => s.erase.brush,

@@ -5,6 +5,8 @@ type Point = { x: number; z: number }
 export interface BrushHandlers {
   canPaint(): boolean
   isInside(point: Point): boolean
+  /** 岛上任何一次左键按下，不论当前是否有工具。 */
+  tap(point: Point): void
   begin(point: Point): void
   move(point: Point): void
   end(): void
@@ -45,10 +47,12 @@ export class Brush {
   }
 
   private handleDown(event: PointerEvent) {
-    if (event.button !== 0 || !this.handlers.canPaint()) return
+    if (event.button !== 0) return
     this.pointer = { x: event.clientX, y: event.clientY }
     const point = this.pointOnGround(this.pointer)
     if (!point || !this.handlers.isInside(point)) return
+    this.handlers.tap(point)
+    if (!this.handlers.canPaint()) return
     this.canvas.setPointerCapture(event.pointerId)
     this.isDrawing = true
     this.handlers.begin(point)

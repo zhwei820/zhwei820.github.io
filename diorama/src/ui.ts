@@ -98,7 +98,7 @@ export class Ui {
       this.createButton(spec.id, spec, () => this.selectTool(this.active === spec.id ? null : spec.id)))
     const [undo, daynight, worlds] = (Object.keys(ACTIONS) as ActionId[]).map((id) =>
       this.createButton(id, ACTIONS[id], () => this.handlers.onAction(id)))
-    bar.append(...tools.slice(0, 8), gap(), undo, gap(), ...tools.slice(8), daynight, gap(), worlds)
+    bar.append(...tools.slice(0, 10), gap(), undo, gap(), ...tools.slice(10), daynight, gap(), worlds)
     return bar
   }
 

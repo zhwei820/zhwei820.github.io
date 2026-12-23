@@ -49,6 +49,7 @@ const ACTIONS: Record<ActionId, () => void> = {
 const brush = new Brush(canvas, stage.camera, stage.scene, {
   canPaint: () => activeTool !== null && !PANEL_ONLY.includes(activeTool),
   isInside: (point) => garden.contains(point),
+  tap: (point) => { if (activeTool !== 'animal' && activeTool !== 'feed') garden.startle(point) },
   begin: (point) => {
     ui.hideHint()
     garden.beginStroke(activeTool!, point)
@@ -156,6 +157,7 @@ stage.onResize = (pixelScale) => garden.resize(pixelScale)
 stage.resize()
 const worlds = await Worlds.open(garden, () => stage.captureThumbnail())
 garden.onEdited = scheduleSave
+garden.onNotice = (message) => ui.toast(message)
 garden.weather.onAutoChange = () => {
   ui.renderPanel()
   scheduleSave()
